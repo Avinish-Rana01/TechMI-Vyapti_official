@@ -51,9 +51,11 @@
                         </div>
                         <div class="col-md-6 col-lg-3">
                             <div class="mb-3">
-                                <label class="mb-1 form-label fs-6 fw-bold text-gray-700">PO Date <span class="text-danger">*</span></label>
-                                <asp:TextBox ID="txtPODate" runat="server" class="date-start form-control form-control-solid" placeholder="Select PO Date" required="required"></asp:TextBox>
-                                 <div class="invalid-feedback">Please Select the PO Date!!!</div>
+                                <%--<label class="mb-1 form-label fs-6 fw-bold text-gray-700">PO Date <span class="text-danger">*</span></label>--%>
+                                <label class="mb-1 form-label fs-6 fw-bold text-gray-700">Work Order Date <span class="text-danger">*</span></label>
+                                <asp:TextBox ID="txtPODate" runat="server" class="date-start form-control form-control-solid" placeholder="Select Work Order Date" required="required"></asp:TextBox>
+                                 <%--<div class="invalid-feedback">Please Select the PO Date!!!</div>--%>
+                                <div class="invalid-feedback">Please Select the Work Order Date!!!</div>
                             </div>
                         </div>
                         <div class="col-md-6 col-lg-4">
@@ -74,22 +76,23 @@
                         </div>--%>
                         
                         <div class="col-md-6 col-lg-2">
-    <div class="mb-3">
-        <label class="mb-1 form-label fs-6 fw-bold text-gray-700">EAN <span class="text-danger">*</span></label>
-        <asp:DropDownList ID="ddlEAN" runat="server" class="form-control form-control-solid custom-select2">
-            <asp:ListItem Value="" Text="Select EAN"></asp:ListItem>
-        </asp:DropDownList>
-        <div class="invalid-feedback">Please Select EAN!!!</div>
-    </div>
-</div>
+                            <div class="mb-3">
+                                <label class="mb-1 form-label fs-6 fw-bold text-gray-700">EAN <span class="text-danger">*</span></label>
+                                <asp:DropDownList ID="ddlEAN" runat="server" class="form-control form-control-solid custom-select2">
+                                    <asp:ListItem Value="" Text="Select EAN"></asp:ListItem>
+                                </asp:DropDownList>
+                                <div class="invalid-feedback">Please Select EAN!!!</div>
+                            </div>
+                        </div>
 
                         <div class="col-md-6 col-lg-2">
                             <div class="mb-3">
                                 <label class="mb-1 form-label fs-6 fw-bold text-gray-700">Work Order Quantity <span class="text-danger">*</span></label>
-                                <asp:TextBox ID="txtWOQty" type="text" runat="server" class="quantity form-control form-control-solid" placeholder="Enter PO Quantity" ClientIDMode="Static" required="required"></asp:TextBox>
+                                <asp:TextBox ID="txtWOQty" type="text" runat="server" class="quantity form-control form-control-solid" placeholder="Enter Work Order Quantity" ClientIDMode="Static" required="required"></asp:TextBox>
                                 <div class="invalid-feedback">Please Enter Work Order Quantity!!!</div>
                             </div>
                         </div>
+
                          <div class="col-md-6 col-lg-2" hidden>
                             <div class="mb-3 mt-7">
                                 <div class="mb-1">
@@ -97,6 +100,7 @@
                                 </div>
                             </div>
                         </div>
+
                         <div class="mt-3 col-md-6 col-lg-2 flex flex-center justify-content-center">
                             <asp:Button ID="btnAdd" OnClick="btnAdd_Click" OnClientClick="if (!validateSingleEntry()) { return false; }" runat="server" class="btn btn-primary er fs-6 px-8 py-3 mt-3 m-1 w-50" Text="Add" UseSubmitBehavior="false"/>
                             <asp:Button ID="btnClear" runat="server" class="btn btn-info er fs-6 px-8 py-3 mt-3 m-1 w-50" Text="Clear" UseSubmitBehavior="false" OnClick="btnClear_Click"/>
@@ -149,7 +153,7 @@
                                     <asp:LinkButton ID="lnkWONo" runat="server" Text='<%# Eval("WO_NO") %>' class="text-theme-green" OnClick="lnkWONo_Click"></asp:LinkButton>
                                 </ItemTemplate>
                             </asp:TemplateField>
-                            <asp:BoundField DataField = "PO_NO" HeaderText = "PO NO" />
+                           <%-- <asp:BoundField DataField = "PO_NO" HeaderText = "PO NO" />--%>
                             <asp:BoundField DataField = "VENDOR_NAME" HeaderText = "Vendor Name" />
                             <asp:BoundField DataField = "WO_Dt" HeaderText = "Work Order Date" />
                         </Columns>

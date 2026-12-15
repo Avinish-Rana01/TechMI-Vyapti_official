@@ -24,9 +24,11 @@ namespace Markss_Retail_Suite.HQ_Operations
                     lblHQMenuName.Value = Session["MenuText"].ToString();
                     lbl_Username.Text = Session["UserName"].ToString();
                     lbl_User.Text = Session["UserName"].ToString();
-                    lbl_Designation.Text = Session["DESIGNATION"].ToString();
-                    lbl_Department.Text = Session["DEPT_NAME"].ToString();
-                    lbl_Emailid.Text = Session["EMAIL_ID"].ToString();
+                    //lbl_Designation.Text = Session["DESIGNATION"].ToString();
+                    lbl_Designation.Text = Session["ROLE_NAME"] != null ? Session["ROLE_NAME"].ToString() : "";
+                    //lbl_Department.Text = Session["DEPT_NAME"].ToString();
+                    //lbl_Emailid.Text = Session["EMAIL_ID"].ToString();
+                    
                     BIND_ACCESS_MENU(Session["MenuText"].ToString());                       
                 }
                 else

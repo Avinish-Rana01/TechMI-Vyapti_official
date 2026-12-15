@@ -14,7 +14,9 @@ namespace Markss_Retail_Suite
 {
     public partial class index : System.Web.UI.Page
     {
+
         private readonly string ConnStr = ConfigurationManager.ConnectionStrings["sqlconn"].ConnectionString;
+
         private readonly string SP_Name = "[SP_MASTER]";
 
         protected void Page_Load(object sender, EventArgs e)
@@ -59,8 +61,12 @@ namespace Markss_Retail_Suite
             }
 
             //lblRole.Text = !string.IsNullOrWhiteSpace(roleDisplay) ? roleDisplay : "Staff";
-            lblRole.Text = roleDisplay?.Equals("Vendor", StringComparison.OrdinalIgnoreCase) == true ? $"{vendorName}" : (string.IsNullOrWhiteSpace(roleDisplay) 
-                ? "Staff" : roleDisplay);
+
+            //lblRole.Text = roleDisplay?.Equals("Vendor", StringComparison.OrdinalIgnoreCase) == true ? $"{vendorName}" : (string.IsNullOrWhiteSpace(roleDisplay) 
+            //    ? "Staff" : roleDisplay);
+
+            lblRole.Text = (roleDisplay.Equals("Vendor", StringComparison.OrdinalIgnoreCase) || roleDisplay.Equals("Tag Vendor", StringComparison.OrdinalIgnoreCase))
+                && !string.IsNullOrWhiteSpace(vendorName) ? vendorName : (string.IsNullOrWhiteSpace(roleDisplay) ? "Staff" : roleDisplay);
 
             ConfigureCardsByPermissions();
         }
@@ -98,9 +104,7 @@ namespace Markss_Retail_Suite
 
                     if (dsModules != null && dsModules.Tables.Count > 0 && dsModules.Tables[0].Rows.Count > 0)
                     {
-                        string modString = dsModules.Tables[0].Rows[0]["MODULE_NAMES"] != DBNull.Value 
-                            ? dsModules.Tables[0].Rows[0]["MODULE_NAMES"].ToString() 
-                            : "";
+                        string modString = dsModules.Tables[0].Rows[0]["MODULE_NAMES"] != DBNull.Value  ? dsModules.Tables[0].Rows[0]["MODULE_NAMES"].ToString() : "";
 
                         foreach (string m in modString.Split(','))
                         {
@@ -108,8 +112,7 @@ namespace Markss_Retail_Suite
                             {
                                 string clean = m.Trim();
                                 allowed.Add(clean);
-                                if (string.IsNullOrEmpty(firstNonVmsModule) &&
-                                    !clean.Equals("Vendor Management System", StringComparison.OrdinalIgnoreCase))
+                                if (string.IsNullOrEmpty(firstNonVmsModule) && !clean.Equals("Vendor Management System", StringComparison.OrdinalIgnoreCase))
                                 {
                                     firstNonVmsModule = clean;
                                 }
@@ -153,34 +156,69 @@ namespace Markss_Retail_Suite
                     string code = row["CODE"] != DBNull.Value ? row["CODE"].ToString() : "";
                     string msg = row["MSG"] != DBNull.Value ? row["MSG"].ToString() : "";
 
+                    //if (code == "1")
+                    //{
+                    //    // Store unified session attributes
+                    //    Session["USER_ID"] = row["USER_ID"].ToString();
+                    //    Session["User_ID"] = row["USER_ID"].ToString();
+                    //    Session["UserName"] = row["USER_NAME"].ToString();
+                    //    Session["USER_CONFIG_TYPE"] = row["USER_CONFIG_TYPE"] != DBNull.Value ? row["USER_CONFIG_TYPE"].ToString() : "";
+                    //    Session["EMAIL_ID"] = row["EMAIL_ID"] != DBNull.Value ? row["EMAIL_ID"].ToString() : "";
+                    //    Session["DEPT_NAME"] = row["DEPT_NAME"] != DBNull.Value ? row["DEPT_NAME"].ToString() : "";
+                    //    Session["USER_TYPE"] = row["USER_TYPE"] != DBNull.Value ? row["USER_TYPE"].ToString() : "";
+                    //    Session["DESIGNATION"] = row["DESIGNATION"] != DBNull.Value ? row["DESIGNATION"].ToString() : "";
+                    //    //Session["ROLE_NAME"] = row["ROLE_NAME"] != DBNull.Value ? row["ROLE_NAME"].ToString() : "";
+
+
+                    //    if (Convert.ToString(Session["USER_TYPE"]) != "Tag Vendor" && Convert.ToString(Session["USER_TYPE"]) != "Vendor")
+                    //    {
+                    //        Session["ROLE_NAME"] = row["ROLE_NAME"] != DBNull.Value ? row["ROLE_NAME"].ToString() : "";
+                    //        Session["STORE_NAME"] = row["STORE_NAME"] != DBNull.Value ? row["STORE_NAME"].ToString() : "";
+                    //        Session["ROLE_ID"] = row["ROLE_ID"] != DBNull.Value ? row["ROLE_ID"].ToString() : "";
+                    //        Session["STORE_ID"] = row["STORE_ID"] != DBNull.Value ? row["STORE_ID"].ToString() : "";
+                    //        Session["WAREHOUSE_ID"] = row["WAREHOUSE_ID"] != DBNull.Value ? row["WAREHOUSE_ID"].ToString() : "";
+                    //        //Session["VENDOR_NAME"] = row["VENDOR_NAME"] != DBNull.Value ? row["VENDOR_NAME"].ToString() : "";
+                    //    }
+                    //    else
+                    //    {
+                    //        Session["VENDOR_NAME"] = row["VENDOR_NAME"] != DBNull.Value ? row["VENDOR_NAME"].ToString() : "";
+                    //        //Session["ROLE_NAME"] = row["ROLE_NAME"] != DBNull.Value ? row["ROLE_NAME"].ToString() : "";
+                    //    }
+
+                    //    // Store actual allowed modules from database into session
+                    //    Session["UserAllowedModules"] = allowed;
+
+                    //    ShowModuleHub();
+                    //}
                     if (code == "1")
                     {
-                        // Store unified session attributes
+                        string userType = Convert.ToString(row["USER_TYPE"]);
+                        bool isVendor = userType == "Tag Vendor" || userType == "Vendor";
+
                         Session["USER_ID"] = row["USER_ID"].ToString();
                         Session["User_ID"] = row["USER_ID"].ToString();
                         Session["UserName"] = row["USER_NAME"].ToString();
-                        Session["USER_CONFIG_TYPE"] = row["USER_CONFIG_TYPE"] != DBNull.Value ? row["USER_CONFIG_TYPE"].ToString() : "";
-                        Session["EMAIL_ID"] = row["EMAIL_ID"] != DBNull.Value ? row["EMAIL_ID"].ToString() : "";
-                        Session["DEPT_NAME"] = row["DEPT_NAME"] != DBNull.Value ? row["DEPT_NAME"].ToString() : "";
-                        Session["USER_TYPE"] = row["USER_TYPE"] != DBNull.Value ? row["USER_TYPE"].ToString() : "";
-                        Session["DESIGNATION"] = row["DESIGNATION"] != DBNull.Value ? row["DESIGNATION"].ToString() : "";
-                        
+                        Session["USER_CONFIG_TYPE"] = Convert.ToString(row["USER_CONFIG_TYPE"]);
+                        Session["EMAIL_ID"] = Convert.ToString(row["EMAIL_ID"]);
+                        Session["DEPT_NAME"] = Convert.ToString(row["DEPT_NAME"]);
+                        Session["USER_TYPE"] = userType;
+                        Session["DESIGNATION"] = Convert.ToString(row["DESIGNATION"]);
 
-                        if (Convert.ToString(Session["USER_TYPE"]) != "Tag Vendor" && Convert.ToString(Session["USER_TYPE"]) != "Vendor")
+                        // Assign role name
+                        Session["ROLE_NAME"] = isVendor  ? userType : Convert.ToString(row["ROLE_NAME"]);
+
+                        if (isVendor)
                         {
-                            Session["ROLE_NAME"] = row["ROLE_NAME"] != DBNull.Value ? row["ROLE_NAME"].ToString() : "";
-                            Session["STORE_NAME"] = row["STORE_NAME"] != DBNull.Value ? row["STORE_NAME"].ToString() : "";
-                            Session["ROLE_ID"] = row["ROLE_ID"] != DBNull.Value ? row["ROLE_ID"].ToString() : "";
-                            Session["STORE_ID"] = row["STORE_ID"] != DBNull.Value ? row["STORE_ID"].ToString() : "";
-                            Session["WAREHOUSE_ID"] = row["WAREHOUSE_ID"] != DBNull.Value ? row["WAREHOUSE_ID"].ToString() : "";
-                            //Session["VENDOR_NAME"] = row["VENDOR_NAME"] != DBNull.Value ? row["VENDOR_NAME"].ToString() : "";
+                            Session["VENDOR_NAME"] = Convert.ToString(row["VENDOR_NAME"]);
                         }
                         else
                         {
-                            Session["VENDOR_NAME"] = row["VENDOR_NAME"] != DBNull.Value ? row["VENDOR_NAME"].ToString() : "";
+                            Session["STORE_NAME"] = Convert.ToString(row["STORE_NAME"]);
+                            Session["ROLE_ID"] = Convert.ToString(row["ROLE_ID"]);
+                            Session["STORE_ID"] = Convert.ToString(row["STORE_ID"]);
+                            Session["WAREHOUSE_ID"] = Convert.ToString(row["WAREHOUSE_ID"]);
                         }
 
-                        // Store actual allowed modules from database into session
                         Session["UserAllowedModules"] = allowed;
 
                         ShowModuleHub();
@@ -240,6 +278,7 @@ namespace Markss_Retail_Suite
             }
 
             string selectedModule = hfSelectedModule.Value;
+
             HashSet<string> allowed = Session["UserAllowedModules"] as HashSet<string> ?? new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
             // Server-side security barrier
@@ -258,21 +297,27 @@ namespace Markss_Retail_Suite
                 case "System Configuration":
                     Response.Redirect("Configuration_Module/User_Master.aspx");
                     break;
+
                 case "HQ Operations":
                     Response.Redirect("HQ_Operations/HQ_Dashboard.aspx");
                     break;
+
                 case "Vendor Management System":
                     Response.Redirect("Vendor_Management_System/Vendor_Dashboard.aspx");
                     break;
+
                 case "Warehouse Management System":
                     Response.Redirect("Warehouse_Management_System/Warehouse_Dashboard.aspx");
                     break;
+
                 case "Store Operations":
                     Response.Redirect("Store_Operations/Store_Operations_Dashboard.aspx");
                     break;
+
                 case "Reports & Analytics":
                     Response.Redirect(VyptiReport);
                     break;
+
                 default:
                     Response.Redirect("index.aspx");
                     break;
@@ -309,5 +354,7 @@ namespace Markss_Retail_Suite
                 return ConfigurationManager.AppSettings["POS-Checkout"] ?? "#";
             }
         }
+
     }
+
 }

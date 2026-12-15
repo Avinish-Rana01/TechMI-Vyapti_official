@@ -92,6 +92,7 @@ namespace Markss_Retail_Suite.Warehouse_Management_System
 
                         lblASNNumber.Text = dt.Rows[0]["ASN_NUMBER"].ToString();
                         lblVendorName.Text = dt.Rows[0]["VENDOR_NAME"].ToString();
+                        lblWorkOrderNo.Text = dt.Rows[0]["WO_NO"].ToString();
                         lblASNDate.Text = dt.Rows[0]["ASN_DATE"].ToString();
 
                         if (dt.Columns.Contains("Total_Receive_Qty"))

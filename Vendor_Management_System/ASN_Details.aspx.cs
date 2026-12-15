@@ -15,7 +15,9 @@ namespace Markss_Retail_Suite.Vendor_Management_System
     public partial class ASN_Details : System.Web.UI.Page
     {
         private readonly string connstr = ConfigurationManager.ConnectionStrings["sqlconn"].ConnectionString;
+
         private readonly string Sp_Name = "SP_VMS";
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -52,16 +54,17 @@ namespace Markss_Retail_Suite.Vendor_Management_System
                 DataTable dt = ds.Tables[0];
 
                 ddlPONo.DataSource = dt;
-                ddlPONo.DataTextField = "PO_NO";
+                //ddlPONo.DataTextField = "PO_NO";
+                ddlPONo.DataTextField = "WO_NO";
                 ddlPONo.DataValueField = "WO_NO";
                 ddlPONo.DataBind();
 
-                ddlPONo.Items.Insert(0, new ListItem("Select PO No", ""));
+                // ddlPONo.Items.Insert(0, new ListItem("Select PO No", ""));
+                ddlPONo.Items.Insert(0, new ListItem("Select WO No", ""));
             }
             catch (Exception ex)
             {
-                ScriptManager.RegisterClientScriptBlock(this, this.GetType(), "alertMessage",
-                    "alert('" + ex.Message + "')", true);
+                ScriptManager.RegisterClientScriptBlock(this, this.GetType(), "alertMessage", "alert('" + ex.Message + "')", true);
             }
         }
 
@@ -84,14 +87,17 @@ namespace Markss_Retail_Suite.Vendor_Management_System
                 btnGenerateASN.Visible = false;
                 div_upload_id.Visible = false;
 
-                string poNo = ddlPONo.SelectedItem.Text.Trim();
+                //string poNo = ddlPONo.SelectedItem.Text.Trim();
+                string woNo = ddlPONo.SelectedItem.Text.Trim();
 
-                if (string.IsNullOrWhiteSpace(poNo))
+                if (string.IsNullOrWhiteSpace(woNo))
                     return;
 
                 List<SqlParameter> Para = new List<SqlParameter>();
                 Para.Add(new SqlParameter("@ACTION", "BIND_PO_LINE_ITEM_DDL"));
-                Para.Add(new SqlParameter("@PO_NO", poNo));
+                //Para.Add(new SqlParameter("@PO_NO", poNo));
+                Para.Add(new SqlParameter("@WO_NO", woNo));
+                
                 Para.Add(new SqlParameter("@USER_ID", Convert.ToInt32(Session["USER_ID"])));
 
                 DataSet ds = SqlHelper.ExecuteDataset(connstr, CommandType.StoredProcedure, Sp_Name, Para.ToArray());
@@ -111,7 +117,7 @@ namespace Markss_Retail_Suite.Vendor_Management_System
                     ddlWOLineItem.Items.Insert(0, new ListItem("No Line Item Found", ""));
                 }
 
-                GetWONODtl();
+                //GetWONODtl();
 
                 if (grdAddASN.Rows.Count > 0)
                 {
@@ -139,15 +145,17 @@ namespace Markss_Retail_Suite.Vendor_Management_System
                 txtRemainingQty.Text = "";
                 txtASNQty.Text = "";
 
-                string poNo = ddlPONo.SelectedItem.Text.Trim();
+                //string poNo = ddlPONo.SelectedItem.Text.Trim();
+                string woNo = ddlPONo.SelectedItem.Text.Trim();
                 string materialId = ddlWOLineItem.SelectedValue.Trim();
 
-                if (string.IsNullOrWhiteSpace(poNo) || string.IsNullOrWhiteSpace(materialId))
+                if (string.IsNullOrWhiteSpace(woNo) || string.IsNullOrWhiteSpace(materialId))
                     return;
 
                 List<SqlParameter> Para = new List<SqlParameter>();
                 Para.Add(new SqlParameter("@ACTION", "BIND_PO_LINE_ITEM_EAN_DDL"));
-                Para.Add(new SqlParameter("@PO_NO", poNo));
+                //Para.Add(new SqlParameter("@PO_NO", poNo));
+                Para.Add(new SqlParameter("@WO_NO", woNo));
                 Para.Add(new SqlParameter("@MATERIAL_ID", materialId));
                 Para.Add(new SqlParameter("@USER_ID", Convert.ToInt32(Session["User_ID"])));
 
@@ -168,7 +176,8 @@ namespace Markss_Retail_Suite.Vendor_Management_System
                     ddlEAN.Items.Clear();
                     ddlEAN.Items.Insert(0, new ListItem("No EAN Found", ""));
                 }
-                GetWONODtl();
+
+                //GetWONODtl();
 
                 if (grdAddASN.Rows.Count > 0)
                 {
@@ -185,6 +194,8 @@ namespace Markss_Retail_Suite.Vendor_Management_System
                 ScriptManager.RegisterClientScriptBlock(this, GetType(), "alertMessage", "alert('" + ex.Message.Replace("'", "\\'") + "')", true);
             }
         }
+
+
         protected void lnkASN_No_Click(object sender, EventArgs e)
         {
             popup.Show();
@@ -203,7 +214,9 @@ namespace Markss_Retail_Suite.Vendor_Management_System
                     Div_grd.Visible = false;
                     Div_grd2.Visible = true;
                     lblASNNumber.Text = _VAR_ASN_NO.ToString();
-                    lblWONo.Text = dt.Rows[0]["PO_NO"].ToString();
+                    //lblWONo.Text = dt.Rows[0]["PO_NO"].ToString();
+                    lblWONo.Text = dt.Rows[0]["WO_NO"].ToString();
+                    
                     lblASNDate.Text = dt.Rows[0]["ASN_Date"].ToString();
                     grdViewDetails.HeaderRow.TableSection = TableRowSection.TableHeader;
                 }
@@ -229,6 +242,7 @@ namespace Markss_Retail_Suite.Vendor_Management_System
                 }
             }
         }
+
         protected void btnCancel_Click(object sender, EventArgs e)
         {
             popup.Hide();
@@ -237,6 +251,8 @@ namespace Markss_Retail_Suite.Vendor_Management_System
                 grdFinalASNGrid.HeaderRow.TableSection = TableRowSection.TableHeader;
             }
         }
+
+
         private void GetWONODtl()
         {
             try
@@ -244,8 +260,8 @@ namespace Markss_Retail_Suite.Vendor_Management_System
                 List<SqlParameter> GetASNDtl_Para = new List<SqlParameter>();
                 GetASNDtl_Para.Add(new SqlParameter("@ACTION", "ASN_GET_LINE_ITEM_DTL"));
                 GetASNDtl_Para.Add(new SqlParameter("@User_ID", Convert.ToInt32(Session["USER_ID"])));
-                //GetASNDtl_Para.Add(new SqlParameter("@WO_NO", ddlPONo.Text.Trim()));
-                GetASNDtl_Para.Add(new SqlParameter("@PO_NO", ddlPONo.SelectedItem.Text.Trim()));
+                GetASNDtl_Para.Add(new SqlParameter("@WO_NO", ddlPONo.SelectedItem.Text.Trim()));
+                //GetASNDtl_Para.Add(new SqlParameter("@PO_NO", ddlPONo.SelectedItem.Text.Trim()));
 
 
                 DataSet ds = SqlHelper.ExecuteDataset(connstr, CommandType.StoredProcedure, Sp_Name, GetASNDtl_Para.ToArray());
@@ -303,6 +319,7 @@ namespace Markss_Retail_Suite.Vendor_Management_System
             ddlEAN.SelectedIndex = -1;
             grdFinalASNGrid.Visible = false;
         }
+
         protected void btnClear_Click(object sender, EventArgs e)
         {
             Clear();
@@ -313,6 +330,7 @@ namespace Markss_Retail_Suite.Vendor_Management_System
             grdFinalASNGrid.DataSource = null;
             grdFinalASNGrid.DataBind();
         }
+
         protected void btnGenerateASN_Click(object sender, EventArgs e)
         {
             //return;
@@ -575,6 +593,8 @@ namespace Markss_Retail_Suite.Vendor_Management_System
                 }
             }
         }
+
+
         private DataTable ReadCsvFile(string filePath)
         {
             DataTable dt = new DataTable();
@@ -600,6 +620,8 @@ namespace Markss_Retail_Suite.Vendor_Management_System
 
             return dt;
         }
+
+
         public string GET_MAX_ASN()
         {
             string Get_Max_ASN_No = "";
@@ -624,6 +646,8 @@ namespace Markss_Retail_Suite.Vendor_Management_System
 
             return Get_Max_ASN_No;
         }
+
+
         private void GetASNDtl(string ASN_NUMBER)
         {
             try
@@ -669,10 +693,12 @@ namespace Markss_Retail_Suite.Vendor_Management_System
                 return;
             }
         }
+
         protected void btnFileClear_Click(object sender, EventArgs e)
         {
             GetWONODtl();
         }
+
         protected void lnkDelete_Click(object sender, EventArgs e)
         {
             try
@@ -694,6 +720,7 @@ namespace Markss_Retail_Suite.Vendor_Management_System
                 return;
             }
         }
+
         protected void ddlReceivingType_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (ddlReceivingType.SelectedItem.Text == "Garments Inward") // Garments Inward MEANS WITH ENCODE
@@ -719,16 +746,18 @@ namespace Markss_Retail_Suite.Vendor_Management_System
                 txtRemainingQty.Text = "";
                 txtASNQty.Text = "";
 
-                string poNo = ddlPONo.SelectedItem.Text.Trim();
+                //string poNo = ddlPONo.SelectedItem.Text.Trim();
+                string woNo = ddlPONo.SelectedItem.Text.Trim();
                 string materialId = ddlWOLineItem.SelectedValue.Trim();
                 string eanId = ddlEAN.SelectedValue.Trim();
 
-                if (string.IsNullOrWhiteSpace(poNo) || string.IsNullOrWhiteSpace(materialId) || string.IsNullOrWhiteSpace(eanId))
+                if (string.IsNullOrWhiteSpace(woNo) || string.IsNullOrWhiteSpace(materialId) || string.IsNullOrWhiteSpace(eanId))
                     return;
 
                 List<SqlParameter> Para = new List<SqlParameter>();
                 Para.Add(new SqlParameter("@ACTION", "VIEW_PO_LINE_ITEM_DETAILS"));
-                Para.Add(new SqlParameter("@PO_NO", poNo));
+                //Para.Add(new SqlParameter("@PO_NO", poNo));
+                Para.Add(new SqlParameter("@WO_NO", woNo));
                 Para.Add(new SqlParameter("@MATERIAL_ID", materialId));
                 Para.Add(new SqlParameter("@EAN_ID", eanId));
                 Para.Add(new SqlParameter("@USER_ID", Convert.ToInt32(Session["User_ID"])));
@@ -747,7 +776,7 @@ namespace Markss_Retail_Suite.Vendor_Management_System
                     txtWOLineQty.Text = "0";
                     txtRemainingQty.Text = "0";
                 }
-                GetWONODtl();
+                //GetWONODtl();
 
                 if (grdAddASN.Rows.Count > 0)
                 {
@@ -764,12 +793,14 @@ namespace Markss_Retail_Suite.Vendor_Management_System
                 ScriptManager.RegisterClientScriptBlock(this, GetType(), "alertMessage", "alert('" + ex.Message.Replace("'", "\\'") + "')", true);
             }
         }
+
+
         protected void btnSubmit_Click(object sender, EventArgs e)
         {
             try
             {
-                //string poNo = ddlPONo.SelectedValue.Trim();
-                string poNo = ddlPONo.SelectedItem.Text.Trim();
+                string poNo = ddlPONo.SelectedValue.Trim();
+                //string woNo = ddlPONo.SelectedItem.Text.Trim();
                 string materialId = ddlWOLineItem.SelectedValue.Trim();
                 string eanId = ddlEAN.SelectedValue.Trim();
                 string asnQty = txtASNQty.Text.Trim();
@@ -777,36 +808,33 @@ namespace Markss_Retail_Suite.Vendor_Management_System
 
                 if (string.IsNullOrWhiteSpace(poNo))
                 {
-                    ScriptManager.RegisterClientScriptBlock(this, GetType(), "alertMessage",
-                        "alert('Please select PO.');", true);
+                    ScriptManager.RegisterClientScriptBlock(this, GetType(), "alertMessage", "alert('Please select WO.');", true);
                     return;
                 }
 
                 if (string.IsNullOrWhiteSpace(materialId))
                 {
-                    ScriptManager.RegisterClientScriptBlock(this, GetType(), "alertMessage",
-                        "alert('Please select Line Item.');", true);
+                    ScriptManager.RegisterClientScriptBlock(this, GetType(), "alertMessage", "alert('Please select Line Item.');", true);
                     return;
                 }
 
                 if (string.IsNullOrWhiteSpace(eanId))
                 {
-                    ScriptManager.RegisterClientScriptBlock(this, GetType(), "alertMessage",
-                        "alert('Please select EAN.');", true);
+                    ScriptManager.RegisterClientScriptBlock(this, GetType(), "alertMessage", "alert('Please select EAN.');", true);
                     return;
                 }
 
                 if (string.IsNullOrWhiteSpace(asnQty))
                 {
-                    ScriptManager.RegisterClientScriptBlock(this, GetType(), "alertMessage",
-                        "alert('Please enter ASN Qty.');", true);
+                    ScriptManager.RegisterClientScriptBlock(this, GetType(), "alertMessage", "alert('Please enter ASN Qty.');", true);
                     return;
                 }
 
                 List<SqlParameter> Ins_Para = new List<SqlParameter>();
 
                 Ins_Para.Add(new SqlParameter("@ACTION", "ADD_ASN_LINE_ITEM"));
-                Ins_Para.Add(new SqlParameter("@PO_NO", poNo));
+                //Ins_Para.Add(new SqlParameter("@PO_NO", poNo));
+                Ins_Para.Add(new SqlParameter("@WO_NO", poNo));
                 Ins_Para.Add(new SqlParameter("@MATERIAL_ID", materialId));
                 Ins_Para.Add(new SqlParameter("@EAN_ID", eanId));
                 Ins_Para.Add(new SqlParameter("@ASN_Line_Item_Qty", woLineQty));
@@ -821,23 +849,12 @@ namespace Markss_Retail_Suite.Vendor_Management_System
                 Code.Direction = ParameterDirection.Output;
                 Ins_Para.Add(Code);
 
-                SqlHelper.ExecuteNonQuery(
-                    connstr,
-                    CommandType.StoredProcedure,
-                    Sp_Name,
-                    Ins_Para.ToArray()
-                );
+                SqlHelper.ExecuteNonQuery(connstr, CommandType.StoredProcedure, Sp_Name, Ins_Para.ToArray());
 
                 string VarMsg = Convert.ToString(Msg.Value);
                 string VarCode = Convert.ToString(Code.Value);
 
-                ScriptManager.RegisterClientScriptBlock(
-                    this,
-                    GetType(),
-                    "alertMessage",
-                    "alert('" + VarMsg.Replace("'", "\\'") + "');",
-                    true
-                );
+                ScriptManager.RegisterClientScriptBlock(this, GetType(), "alertMessage", "alert('" + VarMsg.Replace("'", "\\'") + "');", true);
 
                 if (VarCode == "1")
                 {
@@ -852,13 +869,7 @@ namespace Markss_Retail_Suite.Vendor_Management_System
             }
             catch (Exception ex)
             {
-                ScriptManager.RegisterClientScriptBlock(
-                    this,
-                    GetType(),
-                    "alertMessage",
-                    "alert('" + ex.Message.Replace("'", "\\'") + "');",
-                    true
-                );
+                ScriptManager.RegisterClientScriptBlock(this, GetType(), "alertMessage", "alert('" + ex.Message.Replace("'", "\\'") + "');", true);
             }
             finally
             {
@@ -875,5 +886,7 @@ namespace Markss_Retail_Suite.Vendor_Management_System
                 }
             }
         }
+
+
     }
 }

@@ -38,11 +38,13 @@
                                         </ItemTemplate>
                                     </asp:TemplateField>
                                     <asp:BoundField DataField="ASN_DATE" HeaderText="ASN Date"/>
-                                    <asp:BoundField DataField="PO_NO" HeaderText="PO No"/>
-                                    <asp:BoundField DataField="PO_DATE" HeaderText="PO Date"/>
+                                   <%-- <asp:BoundField DataField="PO_NO" HeaderText="PO No"/>
+                                    <asp:BoundField DataField="PO_DATE" HeaderText="PO Date"/>--%>
                                     <asp:BoundField DataField="WO_NO" HeaderText="Work Order No"/>
                                     <asp:BoundField DataField="WO_DATE" HeaderText="Work Order Date"/>
                                     <asp:BoundField DataField="VENDOR_NAME" HeaderText="Vendor Name"/>
+                                    <%--Added on 28/11/2026--%>
+                                    <asp:BoundField DataField="ASN_STATUS" HeaderText="ASN Status"/>
                                 </Columns>
                             </asp:GridView>
                         </div>
@@ -52,15 +54,23 @@
                         <asp:Button ID="btnCancel" runat="server" UseSubmitBehavior="false" Text="X" CssClass="btn modal_closeBtn text-white" OnClick="btnCancel_Click" Style="background:#f00;margin-top:3px;padding:5px 12px;"/>
                         <div class="modal-body mt-2">
                             <div class="row">
+
                                 <div class="col-md-6 col-lg-3 mb-3">
                                     <h6 class="text-start">ASN No : <asp:Label ID="lblASNNumber" runat="server" Font-Bold="true" Text="" CssClass="f-s-16"></asp:Label></h6>
                                 </div>
-                                <div class="col-md-6 col-lg-6 mb-3">
+
+                                <div class="col-md-6 col-lg-3 mb-3">
                                     <h6 class="text-start">Vendor Name : <asp:Label ID="lblVendorName" runat="server" Font-Bold="true" Text="" CssClass="f-s-16"></asp:Label></h6>
                                 </div>
+
+                                 <div class="col-md-6 col-lg-3 mb-3">
+                                    <h6 class="text-start">Work Order No : <asp:Label ID="lblWorkOrderNo" runat="server" Font-Bold="true" Text="" CssClass="f-s-16"></asp:Label></h6>
+                                </div>
+
                                 <div class="col-md-6 col-lg-3 mb-3">
                                     <h6 class="text-start">ASN Date : <asp:Label ID="lblASNDate" runat="server" Font-Bold="true" Text="" CssClass="f-s-16"></asp:Label></h6>
                                 </div>
+
                                 <div class="col-md-12 col-lg-12 col-xxl-12">
                                     <asp:GridView ID="grdPODetails" runat="server" AutoGenerateColumns="false" CssClass="display nowrap table table-hover table-striped table-bordered" CellSpacing="0" Width="100%">
                                         <Columns>
