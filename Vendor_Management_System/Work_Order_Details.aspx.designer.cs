@@ -87,13 +87,13 @@ namespace Markss_Retail_Suite.Vendor_Management_System
         protected global::System.Web.UI.WebControls.Button btnClose;
 
         /// <summary>
-        /// lblPONumber control.
+        /// lblWONumber control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblPONumber;
+        protected global::System.Web.UI.WebControls.Label lblWONumber;
 
         /// <summary>
         /// lblVendorName control.
@@ -105,13 +105,13 @@ namespace Markss_Retail_Suite.Vendor_Management_System
         protected global::System.Web.UI.WebControls.Label lblVendorName;
 
         /// <summary>
-        /// lblPODate control.
+        /// lblWODate control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblPODate;
+        protected global::System.Web.UI.WebControls.Label lblWODate;
 
         /// <summary>
         /// grdPODetails control.

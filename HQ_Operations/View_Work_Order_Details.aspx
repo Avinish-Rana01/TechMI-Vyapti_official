@@ -53,7 +53,7 @@
                                     <asp:LinkButton ID="lnkWONo" runat="server" class="text-theme-green" OnClick="lnkWONo_Click" CommandArgument='<%# Eval("WO_NO") %>' Text='<%#Eval("WO_NO").ToString()%>'></asp:LinkButton>
                                 </ItemTemplate>
                             </asp:TemplateField>
-                            <asp:BoundField DataField = "PO_NO" HeaderText = "PO Number" />
+                           <%-- <asp:BoundField DataField = "PO_NO" HeaderText = "PO Number" />--%>
                             <asp:BoundField DataField = "WO_Dt" HeaderText = "Work Order Date" />
                             <asp:BoundField DataField = "VENDOR_NAME" HeaderText = "Vendor Name" />
                             <asp:BoundField DataField = "WO_IS_BARCODE" HeaderText = "Is Barcode WO?" />

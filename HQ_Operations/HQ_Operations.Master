@@ -483,24 +483,30 @@
                                                     <div class="d-flex flex-column">
                                                         <div class="fw-bold d-flex align-items-center fs-5">
                                                             <asp:Label ID="lbl_Username" runat="server" Text=""></asp:Label>
-                                                            <span class="badge badge-light-success fw-bold fs-8 px-2 py-1 ms-2">
-                                                                <asp:Label ID="lbl_Department" runat="server" Text=""></asp:Label></span>
+
+                                                            <%--<span class="badge badge-light-success fw-bold fs-8 px-2 py-1 ms-2">
+                                                                <asp:Label ID="lbl_Department" runat="server" Text=""></asp:Label></span>--%>
+
                                                         </div>
 
-                                                        <a href="#" class="fw-semibold text-muted text-hover-primary fs-7">
+                                                       <%-- <a href="#" class="fw-semibold text-muted text-hover-primary fs-7">
                                                             <asp:Label ID="lbl_Emailid" runat="server" Text=""></asp:Label>
-                                                        </a>
+                                                        </a>--%>
                                                     </div>
                                                     <!--end::Username-->
                                                 </div>
                                             </div>
-                                            <div class="separator my-2"></div>
+
+                                            <%--<div class="separator my-2"></div>--%>
+
                                             <!--end::Menu separator-->
                                             <!--begin::Menu item-->
-                                            <div class="menu-item px-5">
+
+                                           <%-- <div class="menu-item px-5">
                                                 <a href="#" class="menu-link px-5">My Profile
                                                 </a>
-                                            </div>
+                                            </div>--%>
+
                                             <div class="separator my-2"></div>
                                             <div class="menu-item px-2">
                                                 <asp:LinkButton ID="lnkLogout" OnClick="lnkLogout_Click1" runat="server" class="menu-link px-5"><i class="fa fa-sign-out m-2"></i> Sign Out</asp:LinkButton>

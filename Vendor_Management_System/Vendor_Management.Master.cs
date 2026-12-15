@@ -14,7 +14,9 @@ namespace Markss_Retail_Suite.Vendor_Management_System
     public partial class Vendor_Management : System.Web.UI.MasterPage
     {
         string ConnStr = ConfigurationManager.ConnectionStrings["sqlconn"].ConnectionString;
+
         string SP_Name = "[SP_MASTER]";
+        
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -25,7 +27,7 @@ namespace Markss_Retail_Suite.Vendor_Management_System
                     lbl_Username.Text = Session["UserName"].ToString();
                     //lbl_User.Text = Session["UserName"].ToString();
                     //lbl_Designation.Text = Session["DESIGNATION"].ToString();
-                    lbl_Department.Text = Session["DEPT_NAME"].ToString();
+                    //lbl_Department.Text = Session["DEPT_NAME"].ToString();
                     lbl_Designation.Text = Session["VENDOR_NAME"].ToString();
                     //lbl_Emailid.Text = Session["EMAIL_ID"].ToString();
                     BIND_ACCESS_MENU(Session["MenuText"].ToString());
@@ -35,13 +37,14 @@ namespace Markss_Retail_Suite.Vendor_Management_System
                 else
                 {
                     Response.Redirect("../index.aspx");
-                }                
+                }
             }
         }
         public void BIND_ACCESS_MENU(string Module)
         {
             try
             {
+
                 if (Session["USER_TYPE"].ToString().Trim() == "Tag Vendor")
                 {
                     Tag_Creation_Id.Visible = true;
@@ -53,9 +56,10 @@ namespace Markss_Retail_Suite.Vendor_Management_System
                 {
                     Tag_Creation_Id.Visible = false;
                     Work_Order_Menu_Id.Visible = true;
-                    Tag_Receive_Menu_Id.Visible = true;
+                    Tag_Receive_Menu_Id.Visible = false;
                     ASN_Menu_Id.Visible = true;
                 }
+
                 //List<SqlParameter> GetMenu_Para = new List<SqlParameter>();
                 //GetMenu_Para.Add(new SqlParameter("@Action", "GET_ACCESS_MENU_SUB_MENU"));
                 //GetMenu_Para.Add(new SqlParameter("@USER_ID", Session["USER_ID"].ToString().Trim()));
@@ -119,16 +123,19 @@ namespace Markss_Retail_Suite.Vendor_Management_System
                 //    //ScriptManager.RegisterClientScriptBlock(this, this.GetType(), "alertMessage", "alert('Invalid Username or Password!!! ')", true);
                 //    return;
                 //}
+
             }
             catch (Exception ex)
             {
                 ScriptManager.RegisterClientScriptBlock(this, this.GetType(), "alertMessage", "alert('" + ex.Message.ToString() + "')", true);
             }
         }
+
         protected void lnkLogout_Click1(object sender, EventArgs e)
         {
             Session.Clear();
             Response.Redirect("../index.aspx", true);
         }
+
     }
 }

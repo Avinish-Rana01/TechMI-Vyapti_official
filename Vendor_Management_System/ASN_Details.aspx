@@ -40,7 +40,7 @@
                     <div class="row">
                         <div class="col-12 col-md-6 col-lg-3 col-xl-3">
                             <div class="mb-3">
-                                <label class="mb-1 form-label fs-6 fw-bold text-gray-700">PO No<span class="text-danger">*</span></label>
+                                <label class="mb-1 form-label fs-6 fw-bold text-gray-700">WO No<span class="text-danger">*</span></label>
                                 <asp:DropDownList ID="ddlPONo" runat="server" class="form-control form-control-solid custom-select2" AutoPostBack="true" OnSelectedIndexChanged="ddlPONo_SelectedIndexChanged" required="required">
                                 </asp:DropDownList>
                             </div>
@@ -55,17 +55,17 @@
                         </div>
                         <div class="col-12 col-md-6 col-lg-3 col-xl-3">
                             <div class="mb-3">
-        <label class="mb-1 form-label fs-6 fw-bold text-gray-700">EAN<span class="text-danger">*</span></label>
-        <asp:DropDownList ID="ddlEAN" runat="server" OnSelectedIndexChanged="ddlEAN_SelectedIndexChanged" AutoPostBack="true" class="form-control form-control-solid custom-select2" required="required"> 
-            <asp:ListItem Text="Select EAN" Value="" />
-        </asp:DropDownList>
-    </div>
-</div>
+                                    <label class="mb-1 form-label fs-6 fw-bold text-gray-700">EAN<span class="text-danger">*</span></label>
+                                    <asp:DropDownList ID="ddlEAN" runat="server" OnSelectedIndexChanged="ddlEAN_SelectedIndexChanged" AutoPostBack="true" class="form-control form-control-solid custom-select2" required="required"> 
+                                        <asp:ListItem Text="Select EAN" Value="" />
+                                    </asp:DropDownList>
+                                </div>
+                            </div>
 
                         <div class="col-12 col-md-6 col-lg-4 col-xl-3">
                             <div class="mb-3">
-                                <label class="mb-1 form-label fs-6 fw-bold text-gray-700">PO Line Item Qty<span class="text-danger">*</span></label>
-                                <asp:TextBox ID="txtWOLineQty" runat="server" class="quantity form-control form-control-solid" placeholder="Enter PO Line Item Qty" required="required" ReadOnly="true"></asp:TextBox>
+                                <label class="mb-1 form-label fs-6 fw-bold text-gray-700">WO Line Item Qty<span class="text-danger">*</span></label>
+                                <asp:TextBox ID="txtWOLineQty" runat="server" class="quantity form-control form-control-solid" placeholder="Enter WO Line Item Qty" required="required" ReadOnly="true"></asp:TextBox>
                             </div>
                         </div>
                         <div class="col-12 col-md-6 col-lg-4 col-xl-3">
@@ -102,7 +102,8 @@
                             <%--<asp:BoundField DataField = "PO_No" HeaderText = "PO Number" />--%>                            
                             <asp:BoundField DataField = "ASN_Line_Item" HeaderText="ASN Line Item" />
                              <asp:BoundField DataField = "EAN" HeaderText="EAN" />
-                            <asp:BoundField DataField = "ASN_Line_Item_Qty" HeaderText="PO Qty" />
+                            <%--<asp:BoundField DataField = "ASN_Line_Item_Qty" HeaderText="PO Qty" />--%>
+                            <asp:BoundField DataField = "ASN_Line_Item_Qty" HeaderText="WO Qty" />
                             <asp:BoundField DataField = "ASN_Qty" HeaderText="ASN Qty" />
                             <asp:TemplateField HeaderText="Delete">  
                                  <ItemTemplate>  
@@ -155,7 +156,8 @@
                                     <asp:LinkButton ID="lnkASN_No" runat="server"  class="text-theme-green" OnClick="lnkASN_No_Click" Text='<%# Eval("ASN_Number") %>' CommandArgument='<%# Eval("ASN_Number") %>'> </asp:LinkButton>
                                 </ItemTemplate>
                             </asp:TemplateField>
-                            <asp:BoundField DataField = "PO_NO" HeaderText = "PO Number" />    
+                            <%--<asp:BoundField DataField = "PO_NO" HeaderText = "PO Number" />--%> 
+                            <asp:BoundField DataField = "WO_NO" HeaderText = "WO Number" />   
                             <asp:BoundField DataField = "User_Name" HeaderText="Created By" />
                             <asp:BoundField DataField = "ASN_Dt" HeaderText="ASN Date Time" />
                         </Columns>
@@ -175,7 +177,8 @@
                     <h6 class="text-start">ASN Number : <asp:Label ID="lblASNNumber" runat="server" Font-Bold="true" Text="" CssClass="f-s-16"></asp:Label></h6>
                 </div>
                 <div class="col-md-6 col-lg-4 mb-3">
-                    <h6 class="text-start">PO Number : <asp:Label ID="lblWONo" runat="server" Font-Bold="true" Text="" CssClass="f-s-16"></asp:Label></h6>
+                    <%--<h6 class="text-start">PO Number : <asp:Label ID="lblWONo" runat="server" Font-Bold="true" Text="" CssClass="f-s-16"></asp:Label></h6>--%>
+                    <h6 class="text-start">WO Number : <asp:Label ID="lblWONo" runat="server" Font-Bold="true" Text="" CssClass="f-s-16"></asp:Label></h6>
                 </div>
                 <div class="col-md-6 col-lg-4 mb-3">
                     <h6 class="text-start">ASN Date : <asp:Label ID="lblASNDate" runat="server" Font-Bold="true" Text="" CssClass="f-s-16"></asp:Label></h6>
